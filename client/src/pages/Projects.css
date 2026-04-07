@@ -1,0 +1,42 @@
+/* ── Shared page banner ── */
+.page-banner {
+  background: var(--slate);
+  padding: 140px 0 64px;
+  text-align: center;
+}
+
+.page-banner .tag {
+  background: rgba(106,30,58,0.3);
+  color: #e8b4c8;
+  border: 1px solid rgba(106,30,58,0.5);
+}
+
+.page-banner h1 { color: #fff; }
+.page-banner em { color: #e8b4c8; font-style: italic; }
+.page-banner p  { color: rgba(255,255,255,0.55); margin-top: 12px; font-size: 1rem; }
+
+/* ── Filter bar ── */
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  padding: 9px 22px;
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  background: var(--white);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--text-lt);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+.filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }

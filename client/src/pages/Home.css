@@ -1,0 +1,337 @@
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ── Root Enhancements ── */
+:root {
+  --gold-grad: linear-gradient(135deg, #D4AF37, #F3E5AB, #B8860B);
+
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.02), 0 8px 16px rgba(0,0,0,0.04);
+  --shadow-lg: 0 4px 12px rgba(0,0,0,0.03), 0 20px 40px rgba(0,0,0,0.06);
+}
+
+/* ── Typography ── */
+body {
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.01em;
+  position: relative;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: -0.02em;
+}
+
+/* Grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background: url("https://grainy-gradients.vercel.app/noise.svg");
+  z-index: 9999;
+}
+
+/* ── Glassmorphism ── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.05);
+}
+
+/* apply to featured cards optionally */
+.featured .grid-3 > * {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Fade Up Animation ── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transition: transform 0.2s ease-out;
+}
+
+.hero__bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+  filter: saturate(0.7) brightness(0.88);
+}
+
+.parallax-move {
+  transform: translate3d(0,0,0);
+}
+
+/* overlay unchanged */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(18,18,18,0.82) 0%,
+    rgba(18,18,18,0.45) 55%,
+    rgba(18,18,18,0.1) 100%
+  );
+}
+
+/* buttons */
+.btn-gold {
+  background: var(--gold-grad);
+  border: none;
+  color: #000;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-gold:hover {
+  filter: brightness(1.05);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero__btn-outline:hover {
+  background: var(--gold-grad);
+  border-color: transparent;
+  color: #000;
+}
+
+/* stats wrap */
+.hero__stats {
+  display: flex;
+  gap: 40px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-top: 28px;
+  flex-wrap: wrap;
+}
+
+/* scroll hint refinement */
+.hero__scroll-line {
+  width: 2px;
+  height: 60px;
+  background: linear-gradient(to bottom, #D4AF37, transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+
+/* ── About Strip Premium ── */
+.about-strip {
+  background: linear-gradient(to bottom, #fff, #faf9f6);
+  position: relative;
+  padding: 100px 0;
+}
+
+.about-strip__inner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* TEXT SIDE */
+.about-strip__text h2 {
+  font-size: 2.8rem;
+  line-height: 1.2;
+  margin: 16px 0;
+}
+
+.about-strip__text em {
+  color: #D4AF37;
+  font-style: italic;
+}
+
+.about-strip__line {
+  width: 60px;
+  height: 2px;
+  background: var(--gold-grad);
+  margin: 20px 0 24px;
+}
+
+.about-strip__text p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-light);
+  max-width: 500px;
+}
+
+/* IMAGE SIDE */
+.about-strip__visual {
+  position: relative;
+}
+
+.about-strip__img-wrap {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(20px);
+}
+
+.about-strip__img-wrap img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.about-strip__img-wrap:hover img {
+  transform: scale(1.05);
+}
+
+/* FLOATING BADGE */
+.about-strip__badge {
+  position: absolute;
+  bottom: -30px;
+  left: -30px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.about-strip__badge span {
+  font-size: 2rem;
+  font-family: 'Cormorant Garamond', serif;
+  color: #D4AF37;
+  display: block;
+}
+
+.about-strip__badge small {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .about-strip__inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-strip__img-wrap img {
+    height: 300px;
+  }
+
+  .about-strip__badge {
+    left: 10px;
+    bottom: -20px;
+  }
+}
+/* ── Why ── */
+.why__card {
+  padding: 36px 28px;
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+}
+
+.why__card.glass-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212,175,55,0.4);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ── CTA Banner ── */
+.cta-banner {
+  background: var(--accent);
+  padding: 64px 0;
+}
+
+/* ── Newsletter ── */
+.newsletter {
+  margin-top: 40px;
+}
+
+.newsletter h4 {
+  margin-bottom: 12px;
+}
+
+.newsletter__input {
+  display: flex;
+  gap: 10px;
+}
+
+.newsletter__input input {
+  border: none;
+  border-bottom: 1px solid rgba(212,175,55,0.3);
+  padding: 10px;
+  outline: none;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.newsletter__input input:focus {
+  border-color: #D4AF37;
+}
+
+/* alternative class */
+.newsletter-input {
+  border-bottom: 1px solid rgba(212,175,55,0.3);
+  transition: border-color 0.3s ease;
+}
+.newsletter-input:focus {
+  border-color: #D4AF37;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #D4AF37, #B8860B);
+  border-radius: 10px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hero__stats { gap: 20px; }
+
+  .about-strip__inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .cta-banner__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero__scroll-hint {
+    display: none;
+  }
+
+  /* performance optimization */
+  .glass-card {
+    backdrop-filter: blur(2px);
+  }
+}
